@@ -1,0 +1,218 @@
+/*세로 스크롤을 위해 body overflow-x는 숨기고 기본 스크롤 허용 */
+    /*body 값이 들어간 상태 */
+    *{
+        margin:0; padding:0;
+        box-sizing:border-box;
+        
+        }
+    body, h1, h2, div, p, ul, li, table, tr, td {
+            margin: 0;
+            padding: 0;
+            
+        }
+    body{ 
+        margin:0; 
+    background-color:#000;
+    overflow-x: hidden;
+    font-family: Noto Sans KR, "맑은 고딕", ariel;
+    font-size: 14px;
+    line-height: 1.5;
+}
+    a{
+        text-decoration:none;
+        color:#555;
+    }
+    #header{ 
+        width:100%;
+        position:fixed;
+        z-index:999;
+    }
+    #nav{
+        background-color: #fff;
+        display:flex;
+        justify-content:space-evenly;
+    }
+    #menu{
+        height:40px;
+        align-items: center;
+        list-style: none;
+        width:100%; max-width:600px;
+        display:flex;
+        justify-content:space-evenly;
+    }
+    #menu li a{
+        display:block;
+        font-weight: bold;
+        padding:4px;
+        border: 2px solid #bc87d1; 
+        border-radius: 10px;
+    }
+    #menu li a:hover{
+        background-color: #bc87d1;
+    }
+    .paral_wrap {
+        width:100%; position:relative;
+    }
+    .paral_item {
+        width: 100%; /*비율적으로 100% 처럼.. 즉 화면 꽉 차게 */
+        height: 100vh;
+        position:sticky; /*스크롤때 화면에 달라붙는 맛 */
+        top:0; /*위에 고정 */
+
+        display:flex;
+        flex-direction: column; /*요소세로정렬*/
+        justify-content: flex-start; /*시작점 변경! */
+        align-items: center;
+        padding-top:100px;/*상단 메뉴에 가려지지않게...! */
+    }
+    #section1 {background-color: #a898e2;}
+    #section2 {background-color: #ab88eb;}
+    #section3 {background-color: #6e5cd3;}
+    #section4 {background-color: #5a33c4;}
+    #section5 {background-color: #352091;}
+    #section6 {background-color: #281950;}
+
+    .paral_item h1{
+        color: white;
+        font-size:5vW;
+        text-transform :uppercase;
+        text-shadow:2px 2px 20px rgba(0,0,0,0.5);
+        z-index: 10;
+    }
+    .paral_item__num {
+        position:absolute;
+        bottom:20px;
+        right:60px;
+        color: rgba(255,255,255,0.3);
+        font-size: 10vw;
+    }
+    /*글자 쪼개기 관련 참고*/
+    .split span{
+        display: inline-block;
+        min-width:1vw;
+        opacity: 0;
+        transform :translateY(50px);
+        transition:all 0.6s cubic-bezier(0.075, 0.82, 0.165, 1);
+    }
+    .split span.show{
+        opacity:1;
+        transform: translateY(0) !important; /*!important*/
+    }
+
+    .style1.split span.show {
+        opacity: 1;            
+    }
+
+        /* 효과2 밑에서 올라오기 */
+    .style2.split span {
+            transform: translateY(100px);
+        }
+    .style2.split span.show {        
+            opacity:1;     
+            transform: translateY(0);
+        }
+
+        /* 효과3 회전하면서 나오기 */
+        .style3.split span {
+            transform: translateY(100px) translateX(-100px) rotate(360deg);
+        }
+        .style3.split span.show {        
+            transform: translateY(0) translateX(0) rotate(0);
+        }
+        
+        /* 효과4 */
+        .style4.split span.show {
+            animation: wobble 0.5s 1;           
+        }
+
+         /* 효과5 */
+        .style5.split span.show {
+            animation: pulse 0.5s 1;           
+        }
+         /* 효과6 */
+        .style6.split span.show {
+            animation: flash 0.5s 1 forwards; /*forwards 넣어놓으면 애니메이션이 끝나도 효과가 유지되니까 기억할것*/           
+            transform: translateY(0);
+        }
+    #section1 h1{ text-align: center;}
+    .contents{
+        display: flex;
+        flex-direction:row; /*가로배치 중요! */
+        align-items: center;
+        justify-content: center;
+        width:80%; /*특성상 너비조율*/ gap:50px; margin-top: 20px;
+    }
+    .img_b{
+        flex: 1; /*웹사이트 크기에 따라 크기 조절*/
+        text-align: right; /*오늘쪽으로 이동!!! */
+        height:auto;
+        border-radius: 10px;
+    }
+    .img_b img{
+        width: 140px;
+        max-width: 400px;
+        border-radius:10px;
+    }
+    .text_b{
+        flex:1; color: white;
+        font-size:1.2rem; /*이것도 비율로 나온다.....*/
+        line-height:1.6;
+    }
+    /*꼭 안넣어도 괜찮지만 일단 색상 보정중. */
+    #section2 h2 {
+        color:white;
+        font-size:3vW;
+        margin-bottom: 20px;
+    }
+    .paral_item__desc{display:block;}
+
+    /*이것봐 짱이지 텍스트가 움직인다에요 */
+    @keyframes wobble {
+        0%   {transform: translate3d(0, 0, 0); opacity: 0;}
+        15%  {transform: translate3d(-25%, 25%, 0) rotate3d(0, 0, 1, -5deg);}
+        30%  {transform: translate3d(20%, 20%, 0) rotate3d(0, 0, 1, 3deg);}
+        45%  {transform: translate3d(-15%, -15%, 0) rotate3d(0, 0, 1, -3deg);}
+        60%  {transform: translate3d(10%, 10%, 0) rotate3d(0, 0, 1, 2deg);}
+        75%  {transform: translate3d(-5%, -5%, 0) rotate3d(0, 0, 1, -1deg);}
+        100% {transform: translate3d(0, 0, 0); opacity: 1;}
+    }
+
+    @keyframes flash {
+        0% { opacity:0; transform: translateY(50px);} /*밑에서 시작*/
+        50% {opacity:1;}
+        100% {opacity: 1; transform: translateY(0);}/*원래 오려고 했던 자리에서 종료 */
+
+        25%,
+        75% {opacity: 0}
+    }
+    @keyframes pulse {
+    0% {
+        -webkit-transform: scaleX(1);
+        transform: scaleX(1)
+    }
+
+    50% {
+        -webkit-transform: scale3d(1.05, 1.05, 1.05);
+        transform: scale3d(1.05, 1.05, 1.05)
+    }
+
+    100% {
+        -webkit-transform: scaleX(1);
+        transform: scaleX(1)
+    }
+    }
+    #footer{
+        color:#fff; 
+        text-align: center;}
+        /*반응형 만들때 참고!*/
+        /* 모바일 대응: 화면이 좁아지면 다시 세로로 쌓기 */
+    @media (max-width: 768px) {
+        .contents {
+            flex-direction: column;
+            text-align: center;
+        }
+        .img-box {
+            text-align: center;
+        }
+    }
+
